@@ -2,6 +2,7 @@ const find = (id) => document.getElementById(id);
 const canvas = find("view");
 const pen = canvas.getContext("2d");
 const EMPTY = "#222d66";
+const SAVED = "#cfe2ff"; // finished in an earlier run, so it's in nobody's colour
 
 const wizlets = new Map(); // id -> { name, colour, pieces, item, wizard, badge }
 let job = null;
@@ -225,10 +226,15 @@ function showProgress() {
 }
 
 function pieceDone(piece, id, value) {
-  const wizlet = wizlets.get(id);
+  const colour = wizlets.get(id)?.colour ?? SAVED;
   done += 1;
-  view.finished(piece, wizlet.colour, value ? JSON.parse(value) : null);
   showProgress();
+  try {
+    value = value ? JSON.parse(value) : null;
+  } catch {
+    return; // Python writes nan and inf as NaN and Infinity, which aren't JSON
+  }
+  view.finished(piece, colour, value);
 }
 
 const onMessage = {
@@ -278,8 +284,9 @@ const onMessage = {
     if (view) returned.forEach((piece) => view.returned(piece));
     showStatus();
   },
-  job({ job, needs }) {
+  job({ job, needs, saved }) {
     setJob(job);
+    for (const [piece, id, value] of saved) pieceDone(piece, id, value);
     waiting =
       needs === 1
         ? "Starts when the first wizlet is ready"
@@ -303,8 +310,8 @@ const onMessage = {
   finish({ seconds }) {
     startedAt = null;
     find("seconds").textContent = seconds.toFixed(1);
-    const best = [...wizlets.values()].reduce((a, b) => (b.pieces > a.pieces ? b : a));
-    waiting = `Done. ${best.name} cast the most.`;
+    const best = [...wizlets.values()].reduce((a, b) => (b.pieces > a.pieces ? b : a), { pieces: 0 });
+    waiting = best.pieces ? `Done. ${best.name} cast the most.` : "Done. It was all saved from last time.";
     showStatus();
     for (const id of wizlets.keys()) if (!wizlets.get(id).item.classList.contains("gone")) mood(id, "happy");
   },
