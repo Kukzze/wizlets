@@ -1,8 +1,12 @@
+<!-- Not assigned to the issue yet? Please ask there first. I close pull requests from people who weren't assigned. -->
+
 ## What this changes
 
 <!-- One or two sentences. What can someone do now that they couldn't before, or what's fixed? -->
 
 Closes #
+
+Program: <!-- KWoC, SWoC or none -->
 
 ## How I tested it
 
@@ -23,5 +27,5 @@ add a screenshot or a short screen recording. For sounds, a recording with sound
 - [ ] This PR does one thing
 - [ ] I've read and run every line I'm sending, including anything an AI tool helped with
 
-<!-- Taking part in KWoC or SWoC? You don't need to do anything else here.
+<!-- Taking part in KWoC or SWoC? Nothing else to do here.
 KWoC counts merged PRs on its own, and I add the SWoC labels when I merge. -->

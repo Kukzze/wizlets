@@ -19,10 +19,18 @@ If the tests pass and tiles start appearing, you're ready.
 ## Claim an issue
 
 1. Find an [open issue](https://github.com/SathvikaSingoti/wizlets/issues) with no one assigned. If it's your first time here, start with one labelled `Easy`.
-2. Comment that you'd like it, and say in a line how you'd go about it. Wait until I assign you before you start, so two people don't do the same work.
-3. Take one issue at a time. Once your pull request is merged, pick the next one.
-4. If there's no pull request or update after **three days**, I'll open the issue up for someone else. No hard feelings, and you can always ask for it back. If you need more time, just say so in the issue. (Assigned before Dec 28? You still have five.)
-5. Got your own idea? Open an issue first so we can agree on it before you build it.
+2. Copy this into a comment on the issue and fill it in:
+
+   ```text
+   Program: KWoC / SWoC / none
+   Plan: what you'll change, in which files, and how you'll test it
+   ```
+
+   Two or three lines is enough. I can't assign you without both.
+3. **Wait until I assign you before you open a pull request.** If you weren't assigned, I'll close it, even if the code is good. Someone else may have asked first.
+4. Take one issue at a time. Once your pull request is merged, pick the next one.
+5. If there's no pull request or update after **three days**, I'll open the issue up for someone else. No hard feelings, and you can always ask for it back. If you need more time, just say so in the issue. (Assigned before Dec 28? You still have five.)
+6. Found a bug, or got your own idea? Open an issue first. The form asks for your program and plan too, and the same rule applies: wait until I assign you before you build it.
 
 Stuck, or not sure what an issue means? Ask in the issue itself, or in [Discussions](https://github.com/SathvikaSingoti/wizlets/discussions).
 
@@ -110,6 +118,8 @@ I'll leave comments on specific lines. Push your fixes to the same branch and th
 ## Using AI tools
 
 That's fine. Read and run everything you send, and be ready to explain it in review. Pull requests that clearly weren't read or tested get closed, and you're welcome to try again.
+
+Write your own comments and replies, and run the tests on your own machine. Don't let a tool open pull requests or answer reviews for you. If that happens, I'll close the pull request.
 
 ## Be kind
 

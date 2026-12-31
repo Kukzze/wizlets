@@ -29,9 +29,26 @@ body:
       label: Phone and browser, if one was involved
       placeholder: Android 14, Chrome 131
   - type: dropdown
+    id: program
+    attributes:
+      label: Which program are you with?
+      options:
+        - None, just me
+        - KWoC
+        - SWoC
+    validations:
+      required: true
+  - type: dropdown
     id: fix
     attributes:
       label: Would you like to fix it?
       options:
         - Yes, assign me
         - No, just reporting it
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: If yes, what's your plan?
+      description: What you'll change, in which files, and how you'll test it. Please wait until I assign you before you open a pull request.
