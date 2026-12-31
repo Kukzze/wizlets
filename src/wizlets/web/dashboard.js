@@ -1,6 +1,7 @@
 const find = (id) => document.getElementById(id);
 const canvas = find("view");
 const pen = canvas.getContext("2d");
+const savePicture = find("save-picture");
 const EMPTY = "#222d66";
 
 const wizlets = new Map(); // id -> { name, colour, pieces, item, wizard, badge }
@@ -206,6 +207,7 @@ function showStatus() {
 
 function setJob(next) {
   job = next;
+  savePicture.hidden = true;
   done = 0;
   startedAt = null;
   view = new VIEWS[job.view.kind](job);
@@ -231,6 +233,19 @@ function pieceDone(piece, id, value) {
   showProgress();
 }
 
+function downloadPicture() {
+  const safeTitle = (job?.title || "picture")
+    .replace(/[<>:"/\\|?*\x00-\x1F]/g, "_")
+    .replace(/[. ]+$/g, "");
+
+  const link = document.createElement("a");
+  link.download = `${safeTitle || "picture"}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+
+savePicture.addEventListener("click", downloadPicture);
+
 const onMessage = {
   hello(state) {
     find("url").textContent = state.url;
@@ -238,6 +253,7 @@ const onMessage = {
     find("wizlets").replaceChildren();
     wizlets.clear();
     job = null;
+    savePicture.hidden = true;
     for (const wizlet of state.wizlets) addWizlet(wizlet, state.here.includes(wizlet.id));
     waiting = state.job ? "Waiting for wizlets" : "Waiting for a spell";
     if (!state.job) {
@@ -302,6 +318,7 @@ const onMessage = {
   },
   finish({ seconds }) {
     startedAt = null;
+    savePicture.hidden = false;
     find("seconds").textContent = seconds.toFixed(1);
     const best = [...wizlets.values()].reduce((a, b) => (b.pieces > a.pieces ? b : a));
     waiting = `Done. ${best.name} cast the most.`;
